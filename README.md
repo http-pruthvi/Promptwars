@@ -52,11 +52,12 @@ Nova tightly integrates with **Google Gemini (1.5 Flash/Pro)** via the `@google/
    ```
 4. Add your Gemini API Key to `.env`:
    ```env
-   VITE_GEMINI_API_KEY=your_actual_key_here
+   GEMINI_API_KEY=your_actual_key_here
    ```
 5. Run the development server:
    ```bash
-   npm run dev
+   node --env-file=.env server.mjs   # terminal 1: API (run `npm run build` once first)
+   npm run dev                       # terminal 2: app
    ```
 
 ---
@@ -110,9 +111,9 @@ gcloud run deploy nova-assistant \
   --source . \
   --region us-central1 \
   --allow-unauthenticated \
-  --set-build-env-vars="VITE_GEMINI_API_KEY=your_key_here"
+  --set-env-vars="GEMINI_API_KEY=your_key_here"
 ```
-*(By using `--set-build-env-vars`, Vite securely interpolates the API key into the final static container without leaking runtime secrets).*
+*(The key is read by `server.mjs` at run time and is never put in the browser bundle.)*
 
 ### 🔥 Firebase Hosting (Zero-Billing Alternative)
 
